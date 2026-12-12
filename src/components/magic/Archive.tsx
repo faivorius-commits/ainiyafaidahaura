@@ -47,11 +47,6 @@ const archiveNodes: ArchiveNode[] = [
     delay: 110,
     items: [ 
     {
-    label: "Publications",
-    icon: ExternalLink,
-    to: "/publication",
-  },
-    {
     label: "Poetry",
     icon: Feather,
     to: "/poetry",
@@ -90,17 +85,14 @@ const archiveNodes: ArchiveNode[] = [
     delay: 330,
     items: [
       {
+    label: "Publications",
+    icon: ExternalLink,
+    to: "/publication",
+    },
+      {
         label: "Book Collection",
         icon: BookOpen,
         to: "/library",
-      },
-      {
-        label: "Reading Notes",
-        icon: LibraryIcon,
-      },
-      {
-        label: "Favourite Quotes",
-        icon: Quote,
       },
     ],
   },
