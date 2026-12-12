@@ -69,8 +69,8 @@ const archiveNodes: ArchiveNode[] = [
   },
 
   {
-    title: "Gallery",
-    icon: GalleryIcon,
+    title: "Certificates",
+    icon: Award,
     position: "left-[4%] bottom-[5%] sm:left-[13%] sm:bottom-[4%]",
     delay: 220,
     items: [
@@ -79,16 +79,7 @@ const archiveNodes: ArchiveNode[] = [
         icon: Award,
         to: "/certificates",
       },
-      {
-        label: "Documentation",
-        icon: Camera,
-        to: "/documentation",
-      },
-      {
-        label: "Event Photos",
-        icon: GalleryIcon,
-        to: "/gallery",
-      },
+      
     ],
   },
 
