@@ -1,21 +1,17 @@
-import { Introduction } from "./Introduction";
-import { useRef, useState } from "react";
-import type { TouchEvent } from "react";
+import { useState } from "react";
 import {
-  MapPin,
   Sparkles,
-  ChevronLeft,
-  ChevronRight,
   ChevronDown,
   ChevronUp,
-  Gamepad2,
-  BookOpen,
 } from "lucide-react";
+
+import { Introduction } from "./Introduction";
 import { Reveal } from "./Reveal";
 import { SectionTitle } from "./SectionTitle";
 import { FeaturedHighlights } from "./FeaturedHighlights";
 import { PiecesOfStory } from "./PiecesOfStory";
 
+// EDUCATION
 const education = [
   {
     year: "2024 – 2027",
@@ -29,6 +25,7 @@ const education = [
   },
 ];
 
+// EXPERIENCE TYPES
 type ExperienceDocumentation = {
   image?: string;
   link?: string;
@@ -46,6 +43,7 @@ type JourneyExperience = {
   documentation?: ExperienceDocumentation;
 };
 
+// PROFESSIONAL EXPERIENCE
 const experiences: JourneyExperience[] = [
   {
     position: "IT Division Team",
@@ -57,9 +55,9 @@ const experiences: JourneyExperience[] = [
     description:
       "Managed and optimized the digital infrastructure for Economics Policy Lab, ensuring seamless platform operations to support youth-led economic policy research and public education initiatives.",
     documentation: {
-    link: "https://economic-policy-lab.cloud",
-    linkLabel: "Visit The Creation",
-  },
+      link: "https://economic-policy-lab.cloud",
+      linkLabel: "Visit The Creation",
+    },
   },
   {
     position: "IT Division Team",
@@ -113,7 +111,7 @@ const experiences: JourneyExperience[] = [
   },
 ];
 
-
+// HONORS & ACHIEVEMENTS
 const honors = [
   {
     emoji: "🥇",
@@ -153,48 +151,18 @@ const honors = [
 ];
 
 export function Journey() {
-  const [bookIndex, setBookIndex] = useState(0);
   const [honorsOpen, setHonorsOpen] = useState(false);
   const [selectedExperience, setSelectedExperience] =
-  useState<number | null>(0);
-
-  const touchStartX = useRef<number | null>(null);
-
-  const previousBook = () =>
-    setBookIndex((c) =>
-      c === 0 ? favoriteBooks.length - 1 : c - 1
-    );
-
-  const nextBook = () =>
-    setBookIndex((c) =>
-      c === favoriteBooks.length - 1 ? 0 : c + 1
-    );
-
-  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
-    touchStartX.current = e.touches[0]?.clientX ?? null;
-  };
-
-  const handleTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
-    if (touchStartX.current === null) return;
-
-    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
-    const difference = touchStartX.current - endX;
-
-    if (difference > 45) nextBook();
-    if (difference < -45) previousBook();
-
-    touchStartX.current = null;
-  };
+    useState<number | null>(0);
 
   return (
     <section id="journey" className="relative px-5 py-24">
       <div className="mx-auto max-w-3xl">
 
+        {/* INTRODUCTION */}
         <SectionTitle title="My Journey" />
         <Introduction />
         <FeaturedHighlights compact />
-
-
 
         {/* EDUCATION */}
         <div className="mb-24">
@@ -210,9 +178,9 @@ export function Journey() {
             />
 
             <ul className="grid gap-10">
-              {education.map((item, i) => (
+              {education.map((item, index) => (
                 <li key={item.year}>
-                  <Reveal delay={i * 120} className="relative">
+                  <Reveal delay={index * 120} className="relative">
                     <span
                       aria-hidden
                       className="animate-twinkle absolute -left-[1.86rem] top-6 size-3 rounded-full bg-primary shadow-[0_0_16px_oklch(0.88_0.13_90/80%)]"
@@ -221,9 +189,11 @@ export function Journey() {
                     <p className="font-display text-2xl text-gold">
                       {item.year}
                     </p>
+
                     <p className="font-display mt-1 text-lg leading-snug text-primary">
                       {item.title}
                     </p>
+
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                       {item.text}
                     </p>
@@ -233,355 +203,148 @@ export function Journey() {
             </ul>
           </div>
         </div>
-        
-        
 
-            
-{/* EXPERIENCE — SELECTABLE EDITORIAL MAGAZINE */}
-
-<div className="mb-24">
-  <div className="mb-8">
-    <p className="mb-2 text-[10px] uppercase tracking-[0.3em] text-gold">
-      Professional Portfolio · 2026
-    </p>
-
-    <div className="flex items-end justify-between gap-3">
-      <div>
-        <h2 className="font-display text-3xl text-primary sm:text-4xl">
-          Experience
-        </h2>
-        <p className="mt-2 max-w-md text-sm text-muted-foreground">
-          Roles, collaborations, and meaningful contributions.
-        </p>
-      </div>
-
-      <span className="font-display text-xl italic text-gold">
-        01—06
-      </span>
-    </div>
-  </div>
-
-  <div className="experience-magazine">
-    {experiences.map((item, index) => {
-      const active = selectedExperience === index;
-
-      return (
-        <Reveal key={item.org} delay={index * 60}>
-          <article
-            className={`experience-magazine-card ${
-              active ? "is-selected" : ""
-            }`}
-          >
-            <button
-              type="button"
-              className="experience-magazine-trigger"
-              aria-expanded={active}
-              onClick={() =>
-                setSelectedExperience(active ? null : index)
-              }
-            >
-              <span className="experience-magazine-number">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-
-              <span className="experience-magazine-logo">
-                <img
-                  src={item.logo}
-                  alt={`${item.org} logo`}
-                  loading="lazy"
-                />
-              </span>
-
-              <span className="experience-magazine-heading">
-                <span className="experience-magazine-type">
-                  {item.type}
-                </span>
-
-                <span className="experience-magazine-position">
-                  {item.position}
-                </span>
-
-                <span className="experience-magazine-org">
-                  {item.org}
-                </span>
-              </span>
-
-              <span className="experience-magazine-indicator">
-                {active ? "−" : "+"}
-              </span>
-            </button>
-
-            {active && (
-              <div className="experience-magazine-content">
-                <div className="experience-magazine-divider" />
-
-                <div className="experience-magazine-meta">
-                  <div>
-                    <span>PERIOD</span>
-                    <p>{item.duration}</p>
-                  </div>
-
-                  <div>
-                    <span>LOCATION</span>
-                    <p>{item.location}</p>
-                  </div>
-                </div>
-
-                <span className="experience-magazine-label">
-                  ABOUT THIS EXPERIENCE
-                </span>
-
-                <p className="experience-magazine-description">
-                  {item.description}
-                </p>
-
-                {item.documentation?.image && (
-                  <img
-                    src={item.documentation.image}
-                    alt={`${item.org} documentation`}
-                    loading="lazy"
-                    className="experience-magazine-documentation"
-                  />
-                )}
-
-                {item.documentation?.link && (
-                  <a
-                    href={item.documentation.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="experience-magazine-link"
-                  >
-                    {item.documentation.linkLabel || "View Documentation"} ↗
-                  </a>
-                )}
-
-                <div className="experience-magazine-footer">
-                  <span>THE PROFESSIONAL JOURNAL</span>
-                  <span>
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </div>
-              </div>
-            )}
-          </article>
-        </Reveal>
-      );
-    })}
-  </div>
-
-  <p className="mt-5 text-center text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-    Select a chapter to discover more
-  </p>
-</div>
-                      
-
-        {/* BOOKS I LOVE */}
+        {/* EXPERIENCE */}
         <div className="mb-24">
-          <div className="mb-8 flex items-center justify-between gap-3">
-            <div>
-              <h2 className="font-display text-2xl text-primary">
-                Books I Love
-              </h2>
-              <p className="mt-2 text-sm text-muted-foreground">
-                A collection of stories, ideas, and perspectives that stay with me.
-              </p>
-            </div>
+          <div className="mb-8">
+            <p className="mb-2 text-[10px] uppercase tracking-[0.3em] text-gold">
+              Professional Portfolio · 2026
+            </p>
 
-            <BookOpen className="size-6 shrink-0 text-primary/70" />
+            <div className="flex items-end justify-between gap-3">
+              <div>
+                <h2 className="font-display text-3xl text-primary sm:text-4xl">
+                  Experience
+                </h2>
+
+                <p className="mt-2 max-w-md text-sm text-muted-foreground">
+                  Roles, collaborations, and meaningful contributions.
+                </p>
+              </div>
+
+              <span className="font-display text-xl italic text-gold">
+                01—06
+              </span>
+            </div>
           </div>
 
-          <div
-            className="relative overflow-hidden rounded-2xl"
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-          >
-            <div
-              className="flex transition-transform duration-500 ease-in-out"
-              style={{
-                width: `${favoriteBooks.length * 100}%`,
-                transform: `translateX(-${bookIndex * (100 / favoriteBooks.length)}%)`,
-              }}
-            >
-              {favoriteBooks.map((book, index) => (
-                <div
-                  key={book.title}
-                  className="w-1/2 shrink-0 px-1"
-                >
-                  <article className="glass glass-hover h-full overflow-hidden rounded-2xl p-5 sm:p-7">
-                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] sm:items-center">
+          <div className="experience-magazine">
+            {experiences.map((item, index) => {
+              const active = selectedExperience === index;
 
-                      {/* BOOK COVER */}
-                      <div className="relative mx-auto w-full max-w-[220px]">
-                        <div className="absolute -inset-3 rounded-2xl bg-gradient-to-br from-primary/20 via-accent/10 to-amber-300/20 blur-2xl" />
+              return (
+                <Reveal key={item.org} delay={index * 60}>
+                  <article
+                    className={`experience-magazine-card ${
+                      active ? "is-selected" : ""
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      className="experience-magazine-trigger"
+                      aria-expanded={active}
+                      onClick={() =>
+                        setSelectedExperience(active ? null : index)
+                      }
+                    >
+                      <span className="experience-magazine-number">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
 
-                        <div className="relative overflow-hidden rounded-xl border border-primary/20 bg-black/20 shadow-2xl">
+                      <span className="experience-magazine-logo">
+                        <img
+                          src={item.logo}
+                          alt={`${item.org} logo`}
+                          loading="lazy"
+                        />
+                      </span>
+
+                      <span className="experience-magazine-heading">
+                        <span className="experience-magazine-type">
+                          {item.type}
+                        </span>
+
+                        <span className="experience-magazine-position">
+                          {item.position}
+                        </span>
+
+                        <span className="experience-magazine-org">
+                          {item.org}
+                        </span>
+                      </span>
+
+                      <span className="experience-magazine-indicator">
+                        {active ? "−" : "+"}
+                      </span>
+                    </button>
+
+                    {active && (
+                      <div className="experience-magazine-content">
+                        <div className="experience-magazine-divider" />
+
+                        <div className="experience-magazine-meta">
+                          <div>
+                            <span>PERIOD</span>
+                            <p>{item.duration}</p>
+                          </div>
+
+                          <div>
+                            <span>LOCATION</span>
+                            <p>{item.location}</p>
+                          </div>
+                        </div>
+
+                        <span className="experience-magazine-label">
+                          ABOUT THIS EXPERIENCE
+                        </span>
+
+                        <p className="experience-magazine-description">
+                          {item.description}
+                        </p>
+
+                        {item.documentation?.image && (
                           <img
-                            src={book.cover}
-                            alt={`${book.title} book cover`}
+                            src={item.documentation.image}
+                            alt={`${item.org} documentation`}
                             loading="lazy"
-                            className="aspect-[3/4] w-full object-contain transition-transform duration-500 hover:scale-105"
+                            className="experience-magazine-documentation"
                           />
+                        )}
+
+                        {item.documentation?.link && (
+                          <a
+                            href={item.documentation.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="experience-magazine-link"
+                          >
+                            {item.documentation.linkLabel ||
+                              "View Documentation"}{" "}
+                            ↗
+                          </a>
+                        )}
+
+                        <div className="experience-magazine-footer">
+                          <span>THE PROFESSIONAL JOURNAL</span>
+                          <span>
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
                         </div>
                       </div>
-
-                      {/* BOOK DETAILS */}
-                      <div className="flex min-w-0 flex-col">
-                        <div className="mb-4 flex items-center justify-between">
-                          <span className="text-[10px] uppercase tracking-[0.2em] text-primary">
-                            Favorite Read
-                          </span>
-
-                          <span className="font-display text-sm text-gold">
-                            {String(index + 1).padStart(2, "0")} / {String(favoriteBooks.length).padStart(2, "0")}
-                          </span>
-                        </div>
-
-                        <h3 className="font-display text-3xl leading-tight text-primary">
-                          {book.title}
-                        </h3>
-
-                        <p className="mt-1 font-display text-lg italic text-gold">
-                          {book.subtitle}
-                        </p>
-
-                        <div className="mt-4 space-y-2 text-xs text-muted-foreground">
-                          <p>
-                            <span className="text-primary">Author:</span>{" "}
-                            {book.author}
-                          </p>
-                          <p>
-                            <span className="text-primary">Published:</span>{" "}
-                            {book.year}
-                          </p>
-                          <p>
-                            <span className="text-primary">Language:</span>{" "}
-                            {book.language}
-                          </p>
-                        </div>
-
-                        <div className="mt-4">
-                          <span className="inline-block rounded-full border border-primary/30 bg-primary/5 px-3 py-1 text-[10px] tracking-wide text-primary">
-                            {book.category}
-                          </span>
-                        </div>
-
-                        <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-                          {book.description}
-                        </p>
-
-                        <div className="mt-5 border-l-2 border-primary/50 pl-4">
-                          <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-gold">
-                            My Thoughts
-                          </p>
-
-                          <p className="font-display text-base italic leading-relaxed text-foreground/90">
-                            “{book.comment}”
-                          </p>
-                        </div>
-                      </div>
-                    </div>
+                    )}
                   </article>
-                </div>
-              ))}
-            </div>
+                </Reveal>
+              );
+            })}
           </div>
 
-          {/* BOOK NAVIGATION */}
-          <div className="mt-6 flex items-center justify-between">
-            <button
-              onClick={previousBook}
-              aria-label="Previous book"
-              className="glass glass-hover flex size-10 items-center justify-center rounded-full transition-transform hover:-translate-x-1"
-            >
-              <ChevronLeft className="size-5" />
-            </button>
-
-            <div className="flex items-center gap-2">
-              {favoriteBooks.map((book, index) => (
-                <button
-                  key={book.title}
-                  onClick={() => setBookIndex(index)}
-                  aria-label={`Go to book ${index + 1}`}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    index === bookIndex
-                      ? "w-8 bg-primary"
-                      : "w-1.5 bg-primary/30"
-                  }`}
-                />
-              ))}
-            </div>
-
-            <button
-              onClick={nextBook}
-              aria-label="Next book"
-              className="glass glass-hover flex size-10 items-center justify-center rounded-full transition-transform hover:translate-x-1"
-            >
-              <ChevronRight className="size-5" />
-            </button>
-          </div>
-
-          <p className="mt-3 text-center text-xs text-muted-foreground">
-            {String(bookIndex + 1).padStart(2, "0")} /{" "}
-            {String(favoriteBooks.length).padStart(2, "0")}
-            {" · Swipe to explore"}
+          <p className="mt-5 text-center text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+            Select a chapter to discover more
           </p>
         </div>
 
-        {/* FAVORITE GAMES */}
-        <div className="mb-24">
-          <div className="mb-8 flex items-center justify-between gap-3">
-            <div>
-              <h2 className="font-display text-2xl text-primary">
-                Favorite Games
-              </h2>
-              <p className="mt-2 text-sm text-muted-foreground">
-                A few worlds I enjoy exploring.
-              </p>
-            </div>
-
-            <Gamepad2 className="size-6 shrink-0 text-primary/70" />
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {games.map((game, index) => (
-              <Reveal key={game.title} delay={index * 90}>
-                <article className="glass glass-hover group relative h-full overflow-hidden rounded-xl">
-                  <div className="relative aspect-[16/9] overflow-hidden bg-primary/10">
-                    <img
-                      src={game.image}
-                      alt={`${game.title} game artwork`}
-                      loading="lazy"
-                      className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-
-                    <span className="absolute right-4 top-4 font-display text-sm tracking-widest text-white/70">
-                      {game.number}
-                    </span>
-
-                    <h3 className="absolute bottom-4 left-5 font-display text-2xl text-white">
-                      {game.title}
-                    </h3>
-                  </div>
-
-                  <div className="p-5">
-                    <p className="text-[10px] uppercase tracking-[0.18em] text-primary/80">
-                      {game.genre}
-                    </p>
-
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {game.description}
-                    </p>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-
         {/* HONORS & ACHIEVEMENTS */}
-        <div>
+        <div className="mb-24">
           <h2 className="font-display mb-8 text-2xl text-primary">
             Honors & Achievements
           </h2>
@@ -590,6 +353,15 @@ export function Journey() {
             <div
               className="relative flex cursor-pointer items-start justify-center pt-8 pb-32"
               onClick={() => setHonorsOpen(true)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  setHonorsOpen(true);
+                }
+              }}
+              aria-label="Reveal all honors and achievements"
             >
               {honors.map((item, index) => {
                 const isTop = index === 0;
@@ -627,7 +399,6 @@ export function Journey() {
                             className="size-full object-contain"
                           />
                         </div>
-        
 
                         <span className="text-xl">{item.emoji}</span>
                       </div>
@@ -651,9 +422,11 @@ export function Journey() {
               <div className="relative z-10 pt-56">
                 <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-white/5 px-5 py-2.5 backdrop-blur-sm">
                   <Sparkles className="size-4 animate-twinkle text-amber-300" />
+
                   <span className="text-sm font-medium text-amber-200/80">
                     Click to reveal all ✨
                   </span>
+
                   <ChevronDown className="size-4 animate-bounce text-amber-200/80" />
                 </div>
               </div>
@@ -663,12 +436,14 @@ export function Journey() {
               {honors.map((item, index) => (
                 <Reveal key={item.title} delay={index * 80}>
                   <article
-                    className="h-44 w-full cursor-pointer rounded-xl p-4 transition-all duration-300 hover:scale-[1.05]"
+                    className="h-44 w-full rounded-xl p-4 transition-all duration-300 hover:scale-[1.05]"
                     style={{
-                      background: "linear-gradient(135deg, rgba(167, 139, 250, 0.45), rgba(96, 165, 250, 0.35), rgba(251, 191, 36, 0.25))",
+                      background:
+                        "linear-gradient(135deg, rgba(167, 139, 250, 0.45), rgba(96, 165, 250, 0.35), rgba(251, 191, 36, 0.25))",
                       border: "1px solid rgba(251, 191, 36, 0.45)",
                       backdropFilter: "blur(14px)",
-                      boxShadow: "0 10px 25px rgba(167, 139, 250, 0.25), 0 0 1px rgba(255, 255, 255, 0.3)",
+                      boxShadow:
+                        "0 10px 25px rgba(167, 139, 250, 0.25), 0 0 1px rgba(255, 255, 255, 0.3)",
                     }}
                   >
                     <div className="flex h-full flex-col">
@@ -703,6 +478,7 @@ export function Journey() {
 
               <div className="col-span-full mt-4 flex justify-center">
                 <button
+                  type="button"
                   onClick={() => setHonorsOpen(false)}
                   className="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-white/5 px-5 py-2.5 text-sm text-amber-200/80 transition-colors hover:text-amber-200"
                 >
@@ -713,9 +489,11 @@ export function Journey() {
             </div>
           )}
         </div>
-        {/* PIECES OF STORY */}  <PiecesOfStory />
+
+        {/* PIECES OF STORY */}
+        <PiecesOfStory />
 
       </div>
     </section>
   );
-}
+                          }
