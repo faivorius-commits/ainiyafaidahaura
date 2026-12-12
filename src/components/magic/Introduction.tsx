@@ -1,4 +1,3 @@
-
 import "./Introduction.css";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 
